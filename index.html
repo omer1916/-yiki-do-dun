@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>İyi ki doğdun</title>
+<meta name="claude:search" content="Doğum günü için hazırlanmış, kaydırdıkça çiçek açan bir site. Beş buket (şakayık, gül, ayçiçeği, lale, lavanta) kendi renginde tam ekran açılır, etrafta taç yapraklar uçuşur. Çerçeveli fotoğraflar, fotoğraf albümü ve bir mektup içerir. Birthday website, blooming flower bouquets, photo album, love letter.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Figtree:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity}
+body{margin:0;font:17px/1.55 Figtree,system-ui,sans-serif;background:#f6c3d0;color:#5c0f2c;overflow-x:clip}
+h1,h2{font:400 clamp(44px,11vw,104px)/.98 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#yaprak{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="yaprak" aria-hidden="true"></canvas>
+
+<style>
+.cicek{position:relative;min-height:100svh;scroll-snap-align:start;overflow:hidden;background:var(--b);color:var(--i);display:grid;grid-template-rows:auto 1fr;padding:max(64px,9svh) max(20px,5vw) 20px}
+.soz{position:relative;z-index:6;max-width:620px}
+.soz p{margin-top:14px;max-width:34ch}
+.buket{position:relative;justify-self:center;align-self:end;border:0;background:none;padding:0;display:block;height:min(62svh,122vw);aspect-ratio:1000/1192;margin-top:-6px}
+.buket img,.buket canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.buket::after{content:"";position:absolute;z-index:-1;left:26%;right:26%;bottom:1%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.28),transparent)}
+.buket.bekle img{opacity:0}.buket img{transition:opacity .35s}
+.kare{position:absolute;z-index:6;margin:0;background:#fffdfa;color:#3a2320;padding:9px;width:clamp(130px,39vw,260px);box-shadow:0 10px 26px rgb(40 0 10/.26);transform:rotate(var(--r,-5deg))}
+.cicek .kare{left:max(14px,4vw);bottom:22px}
+.kare img,.bos{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f3e3dc}
+.bos{display:grid;place-items:center;text-align:center;font:500 20px/1.1 Caveat,cursive;padding:10px;border:2px dashed #cfa79c}
+.kare img{cursor:zoom-in}
+#buyuk{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto}#buyuk::backdrop{background:rgb(50 5 20/.86)}
+#buyuk img{display:block;max-width:92vw;max-height:88svh;border:10px solid #fffdfa;cursor:zoom-out}
+.kare figcaption{font:500 21px/1.15 Caveat,cursive;padding:7px 2px 3px;text-align:center}
+@media(min-width:820px){
+.cicek{grid-template:1fr/1.05fr 1fr;align-items:center;padding-block:32px}
+.buket{height:min(88svh,54vw);align-self:center;margin:0}
+.cicek .kare{left:46%;bottom:7svh}
+.soz{padding-bottom:12svh}
+}
+</style>
+<main>
+<section class="cicek" id="sakayik" style="--b:#f6c3d0;--i:#5c0f2c" data-p="#ffe1e6,#f07a9c,#d63a6e">
+<div class="soz"><h1>İyi ki doğdun sevgilim</h1><p>Bugün için sana beş buket topladım. Hiçbiri solmayacak. Aşağı kaydır.</p></div></section>
+<section class="cicek" id="gul" style="--b:#7a0f26;--i:#ffe6e1" data-p="#ff4a5c,#d4152f,#9c0a20">
+<div class="soz"><h2>Güller, seni sevdiğim için</h2><p>Söylemesi en kolay cümle ve her gün yeniden doğru.</p></div></section>
+<section class="cicek" id="aycicegi" style="--b:#f7c53c;--i:#4a2b05" data-p="#fff0a8,#ffb300,#ef8a0a">
+<div class="soz"><h2>Ayçiçekleri, sana döndüğüm için</h2><p>Kalabalık bir odada bile yüzüm hep senin olduğun tarafa dönüyor.</p></div></section>
+<section class="cicek" id="lale" style="--b:#f59a72;--i:#4d1408" data-p="#ffd9bd,#ff6a3c,#e2401f">
+<div class="soz"><h2>Laleler, güldüğün anlar için</h2><p>Sen gülünce mevsim değişiyor. Bunu hiç abartmıyorum.</p></div></section>
+<section class="cicek" id="lavanta" style="--b:#cfbbf3;--i:#2c1763" data-p="#f0e6ff,#9a78e6,#6a41c4">
+<div class="soz"><h2>Lavantalar, yanında bulduğum huzur için</h2><p>Hiç konuşmadan yan yana oturmak bile yetiyor bana.</p></div></section>
+
+<style>
+#album{background:#fff1ee;color:#5c0f2c;padding:clamp(56px,9vw,110px) 0;scroll-snap-align:start}
+#album>h2,#album>p{padding-inline:max(20px,5vw)}
+#album>p{margin-top:12px}
+.serit{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;padding:36px max(20px,5vw) 44px;scrollbar-width:none}
+.serit .kare{position:relative;flex:none;width:clamp(230px,62vw,340px);scroll-snap-align:center;box-shadow:0 8px 22px rgb(90 10 40/.18)}
+.ok{display:flex;gap:10px;padding-inline:max(20px,5vw)}
+.ok button{width:52px;height:52px;border-radius:50%;border:0;background:#a3264c;color:#fff;font-size:22px}
+</style>
+<section id="album" data-p="#ffe1e6,#f07a9c,#d63a6e"><h2>Biz</h2>
+<div class="serit" id="serit" tabindex="0" aria-label="Fotoğraf albümü"></div>
+<div class="ok"><button id="geri" aria-label="Önceki fotoğraf">←</button><button id="ileri" aria-label="Sonraki fotoğraf">→</button></div></section>
+
+<style>
+#mektup{background:#a3264c;color:#fff1ee;padding:clamp(60px,10vw,130px) max(20px,5vw);display:grid;gap:28px;scroll-snap-align:start}
+#mektup>*,#album>h2,#album>p,.ok{position:relative;z-index:6}
+#mektup div{max-width:60ch;display:grid;gap:18px;font-size:clamp(18px,2.2vw,22px)}
+#mektup .imza{font:500 38px/1 Caveat,cursive}
+@media(min-width:820px){#mektup{grid-template-columns:.8fr 1fr}}
+</style>
+<section id="mektup" data-p="#ffd3dc,#f48aa6,#ffeae6"><h2>Sana bir mektup</h2>
+<div><p>Sevgilim,</p>
+<p>Çiçekler birkaç gün sonra solar diye bu sefer sana solmayanlarını yapmak istedim. Ne zaman özlersen aç, yeniden açsınlar.</p>
+<p>İyi ki doğdun, iyi ki karşıma çıktın. Yeni yaşın sana sevdiğin her şeyi getirsin. Ben de o yaşın her gününde yanında olayım.</p>
+<p class="imza">Seni çok seviyorum</p></div></section>
+
+<style>
+#son{min-height:100svh;background:#fff1ee;color:#5c0f2c;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:max(64px,10svh) 0 0;overflow:hidden;scroll-snap-align:start;position:relative}
+#son .soz{padding-inline:20px;max-width:900px}#son .soz p{margin-inline:auto}#son h2{font-size:clamp(44px,8vw,84px)}
+#son button{margin-top:22px;min-height:52px;padding:0 28px;border:0;border-radius:26px;background:#a3264c;color:#fff;font-weight:500}
+.hepsi{position:relative;width:min(100%,1240px);height:min(48svh,92vw);margin-top:20px}
+.hepsi img{position:absolute;bottom:-4%;height:var(--h);left:var(--x);transform:translateX(-50%) rotate(var(--r));transform-origin:50% 100%}
+@media(max-width:600px){.hepsi{width:118%}}
+</style>
+<section id="son" data-p="#f07a9c,#d4152f,#ffb300,#ff6a3c,#9a78e6"><div class="soz"><h2>Nice yaşlara, hep birlikte</h2><p>Beş buket, tek sebep: sen.</p><button id="yagdir">Çiçek yağdır</button></div>
+<div class="hepsi" aria-hidden="true">
+<img src="lavanta.webp" alt="" style="--h:92%;--x:33%;--r:-7deg"><img src="lale.webp" alt="" style="--h:90%;--x:68%;--r:8deg"><img src="aycicegi.webp" alt="" style="--h:80%;--x:18%;--r:-13deg"><img src="gul.webp" alt="" style="--h:80%;--x:83%;--r:13deg"><img src="sakayik.webp" alt="" style="--h:88%;--x:50%;--r:0deg"></div></section>
+</main>
+<dialog id="buyuk" aria-label="Fotoğraf"><img alt=""></dialog>
+<script>
+{
+// FOTOĞRAFLAR: src'ye dosya adı, not'a altındaki yazı
+const buketFoto=[
+ {yer:'gul',src:'f-gul.jpg',not:'',r:-6},
+ {yer:'aycicegi',src:'f-aycicegi.jpg',not:'',r:5},
+ {yer:'lale',src:'f-lale.jpg',not:'',r:-4},
+ {yer:'lavanta',src:'f-lavanta.jpg',not:'',r:6}];
+const album=[
+ {src:'a-papatya.jpg',not:'',r:-2},
+ {src:'a-dilek.jpg',not:'',r:1.6},
+ {src:'a-agac.jpg',not:'',r:-1.2},
+ {src:'a-kule.jpg',not:'',r:2.2},
+ {src:'a-nehir.jpg',not:'',r:-1.8},
+ {src:'a-tas.jpg',not:'',r:1.2},
+ {src:'a-cami.jpg',not:'',r:-1.5}];
+const kare=f=>{const g=document.createElement('figure');g.className='kare';g.style.setProperty('--r',f.r+'deg');
+ let m;if(f.src){m=new Image;m.src=f.src;m.alt=f.not||'İkimizin fotoğrafı';m.loading='lazy';m.tabIndex=0;m.setAttribute('role','button');m.onclick=()=>{const d=document.getElementById('buyuk');d.firstChild.src=m.src;d.firstChild.alt=m.alt;d.showModal()};m.onkeydown=e=>{if(e.key==='Enter')m.onclick()}}else{m=document.createElement('div');m.className='bos';m.textContent='fotoğrafımız buraya gelecek'}
+ g.append(m);if(f.not){const c=document.createElement('figcaption');c.textContent=f.not;g.append(c)}return g};
+buketFoto.forEach(f=>document.getElementById(f.yer).append(kare(f)));
+const serit=document.getElementById('serit');album.forEach(f=>serit.append(kare(f)));
+document.getElementById('buyuk').onclick=e=>e.currentTarget.close();
+const git=y=>serit.scrollBy({left:y*(serit.firstChild.offsetWidth+30),behavior:'smooth'});
+document.getElementById('geri').onclick=()=>git(-1);document.getElementById('ileri').onclick=()=>git(1);
+serit.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();git(e.key==='ArrowRight'?1:-1)}};
+
+const sakin=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const adlar={sakayik:'Şakayık',gul:'Gül',aycicegi:'Ayçiçeği',lale:'Lale',lavanta:'Lavanta'};
+// buketin açılması: 32 karelik film, sonra net görsel
+const buketler={};
+for(const id in adlar){const s=document.getElementById(id),b=document.createElement('button');b.className='buket';b.setAttribute('aria-label',adlar[id]+' buketi, yeniden açtırmak için dokun');
+ const im=new Image;im.src=id+'.webp';im.alt='';b.append(im);s.insertBefore(b,s.children[1]||null);
+ const o={b,film:null,acik:false,oynuyor:false};buketler[id]=o;if(!sakin)b.classList.add('bekle');
+ o.yukle=()=>o.film||(o.film=new Promise((ok,no)=>{const f=new Image;f.onload=()=>ok(f);f.onerror=no;f.src=id+'-ac.webp'}));
+ o.oyna=async()=>{if(o.oynuyor||sakin)return;o.oynuyor=true;b.classList.add('bekle');
+  try{const f=await o.yukle();const c=document.createElement('canvas');c.width=440;c.height=524;b.append(c);const x=c.getContext('2d');let t0=0;
+   await new Promise(ok=>{const adim=t=>{t0||(t0=t);const p=Math.min(1,(t-t0)/3400),k=p*31,a=Math.floor(k);
+    x.globalCompositeOperation='copy';x.drawImage(f,a%8*440,(a>>3)*524,440,524,0,0,440,524);
+    p<1?requestAnimationFrame(adim):ok()};requestAnimationFrame(adim)});
+   b.classList.remove('bekle');setTimeout(()=>c.remove(),380)}catch{b.classList.remove('bekle')}
+  o.oynuyor=false};
+ b.onclick=()=>{patlat(b,50);o.oyna()}}
+
+// uçuşan taç yapraklar
+const cv=document.getElementById('yaprak'),cx=cv.getContext('2d');let G,Y,renk=['#ffe1e6','#f07a9c','#d63a6e'],yap=[];
+const boy=()=>{const d=Math.min(2,devicePixelRatio||1);G=innerWidth;Y=innerHeight;cv.width=G*d;cv.height=Y*d;cx.setTransform(d,0,0,d,0,0)};boy();addEventListener('resize',boy);
+const r=(a,b)=>a+Math.random()*(b-a),sec=()=>renk[Math.random()*renk.length|0];
+const yeni=(o={})=>({x:r(0,G),y:r(-Y,-20),vx:r(-.25,.35),vy:r(.5,1.25),s:r(6,15),a:r(0,6.3),va:r(-.02,.02),f:r(0,6.3),vf:r(.015,.05),c:sec(),...o});
+if(!sakin)for(let i=0;i<Math.min(30,14+G/60);i++)yap.push(yeni({y:r(0,Y),kal:1}));
+function patlat(el,n){if(sakin)return;const k=el.getBoundingClientRect(),x=k.left+k.width/2,y=k.top+k.height*.35;for(let i=0;i<n;i++){const a=r(0,6.3),h=r(2,8);yap.push(yeni({x,y,vx:Math.cos(a)*h,vy:Math.sin(a)*h-2,s:r(7,18)}))}}
+const ciz=()=>{cx.clearRect(0,0,G,Y);yap=yap.filter(p=>{p.vx*=.985;p.vy+=(p.vy<1.1?.05:-.02);p.x+=p.vx+Math.sin(p.f)*.5;p.y+=p.vy;p.a+=p.va;p.f+=p.vf;
+  if(p.y>Y+30){if(!p.kal)return false;Object.assign(p,yeni({y:-20,kal:1}))}
+  const w=Math.abs(Math.cos(p.f))*.75+.25,s=p.s;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(w,1);cx.fillStyle=p.c;
+  cx.beginPath();cx.moveTo(0,s);cx.bezierCurveTo(-s*1.1,s*.2,-s*.8,-s,0,-s*.72);cx.bezierCurveTo(s*.8,-s,s*1.1,s*.2,0,s);cx.fill();
+  cx.fillStyle='rgba(255,255,255,.22)';cx.beginPath();cx.moveTo(0,s);cx.bezierCurveTo(-s*1.1,s*.2,-s*.8,-s,0,-s*.72);cx.quadraticCurveTo(-s*.25,0,0,s);cx.fill();cx.restore();return true});
+ requestAnimationFrame(ciz)};if(!sakin)requestAnimationFrame(ciz);
+
+const bolum=[...document.querySelectorAll('[data-p]')];
+const goz=new IntersectionObserver(l=>l.forEach(e=>{if(!e.isIntersecting)return;renk=e.target.dataset.p.split(',');yap.forEach(p=>{p.c=sec()});
+ const i=bolum.indexOf(e.target),o=buketler[e.target.id],s=buketler[bolum[i+1]?.id];if(o&&!o.acik){o.acik=true;o.oyna();patlat(o.b,26)}s?.yukle().catch(()=>{})}),{rootMargin:'-45% 0px -45% 0px'});
+bolum.forEach(b=>goz.observe(b));
+document.getElementById('yagdir').onclick=()=>{if(!sakin)for(let i=0;i<160;i++)yap.push(yeni({y:r(-Y*.9,-10),s:r(8,20)}))};
+}
+</script></body></html>
