@@ -111,12 +111,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 #surpriz{position:fixed;inset:0;z-index:20;background:#2a0613;color:#ffe9e4;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;padding:max(56px,8svh) 20px max(26px,4svh);overflow:auto;transition:background 1.2s}
 #surpriz[hidden]{display:none}
 #surpriz h2{font-size:clamp(38px,9vw,76px)}
+#surpriz .ust h2{padding-inline:34px}
 #surpriz .ust p{margin:12px auto 0;max-width:34ch}
 #pasta{position:relative;align-self:end;width:min(92vw,58svh,620px);aspect-ratio:1040/920;margin:70px 0 18px}
 #pasta>img{width:100%;height:100%;display:block}
 #pasta::before{content:"";position:absolute;inset:-45% -25% 20%;background:radial-gradient(closest-side,rgb(255 176 92/.36),transparent);opacity:var(--isik,1);transition:opacity .5s;pointer-events:none}
 .mum{position:absolute;width:48px;height:62px;margin:-52px 0 0 -24px;border:0;background:none;padding:0}
-.mum::before{content:"";position:absolute;left:50%;bottom:8px;width:18px;height:34px;margin-left:-9px;border-radius:50% 50% 50% 50%/66% 66% 34% 34%;background:radial-gradient(60% 45% at 50% 74%,#fff 0 30%,#ffe27a 55%,#ff9a2e 85%,rgb(255 120 30/.5));box-shadow:0 0 20px 7px rgb(255 166 66/.55);transform-origin:50% 100%;animation:alev .5s ease-in-out infinite alternate;animation-delay:var(--g)}
+.mum::before{content:"";position:absolute;left:50%;bottom:8px;width:18px;height:34px;margin-left:-9px;border-radius:50% 50% 50% 50%/66% 66% 34% 34%;background:radial-gradient(75% 80% at 50% 78%,#fff 0 22%,#ffe88f 48%,#ffb43c 78%,#ff9226);box-shadow:0 0 20px 7px rgb(255 166 66/.55);transform-origin:50% 100%;animation:alev .5s ease-in-out infinite alternate;animation-delay:var(--g)}
 .mum.sondu::before{width:8px;margin-left:-4px;height:44px;background:linear-gradient(transparent,rgb(255 255 255/.5));box-shadow:none;border-radius:8px;animation:duman 1.6s forwards}
 @keyframes alev{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.88,1.14) rotate(4deg)}}
 @keyframes duman{to{transform:translateY(-46px) scale(2.4,1.4);opacity:0}}
@@ -215,9 +216,9 @@ function sayac(){if(acikMi()){clearInterval(saat);say.classList.add('acik');el('
 saat=setInterval(sayac,1000);sayac();
 const MUM=[[34.26, 9.78], [40.03, 11.57], [50.0, 12.29], [59.97, 11.57], [65.74, 9.78]],pasta=el('pasta'),sur=el('surpriz'),ana=document.querySelector('main');let yanan=[],ses=null,olcum=0;
 const mumlar=MUM.map(([x,y],i)=>{const b=document.createElement('button');b.className='mum';b.style.cssText=`left:${x}%;top:${y}%;--g:-${i*.13}s`;b.setAttribute('aria-label',(i+1)+'. mumu söndür');b.onclick=()=>sondur(b);pasta.append(b);return b});
-function yak(){sur.classList.remove('bitti');mumlar.forEach(m=>{m.classList.remove('sondu');m.disabled=false});yanan=[...mumlar];pasta.style.setProperty('--isik',1);el('mik').hidden=false;el('ufsoz').textContent='Ya da mumlara tek tek dokun.'}
+function yak(){cv.style.zIndex='';sur.classList.remove('bitti');mumlar.forEach(m=>{m.classList.remove('sondu');m.disabled=false});yanan=[...mumlar];pasta.style.setProperty('--isik',1);el('mik').hidden=false;el('ufsoz').textContent='Ya da mumlara tek tek dokun.'}
 function sondur(m){if(!yanan.includes(m))return;yanan=yanan.filter(x=>x!==m);m.classList.add('sondu');m.disabled=true;pasta.style.setProperty('--isik',yanan.length/5);if(!yanan.length){micKapat();setTimeout(kutla,1500)}}
-function kutla(){if(sur.hidden)return;sur.classList.add('bitti');renk=['#ffc7d3','#f07a9c','#ffd66e','#ff6a3c','#cfbbf3','#fff1ee'];
+function kutla(){if(sur.hidden)return;sur.classList.add('bitti');cv.style.zIndex=25;setTimeout(()=>{cv.style.zIndex=''},7500);renk=['#ffc7d3','#f07a9c','#ffd66e','#ff6a3c','#cfbbf3','#fff1ee'];
  for(let i=0;i<9;i++)setTimeout(()=>{if(!sur.hidden)patlat({getBoundingClientRect:()=>({left:r(G*.1,G*.9),top:r(Y*.1,Y*.55),width:0,height:0})},38)},i*420);el('tekrar').focus({preventScroll:true})}
 function micKapat(){cancelAnimationFrame(olcum);if(ses){ses.akis.getTracks().forEach(t=>t.stop());ses.ctx.close();ses=null}}
 el('mik').onclick=async()=>{try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C();const akis=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
@@ -227,7 +228,7 @@ el('mik').onclick=async()=>{try{const C=window.AudioContext||window.webkitAudioC
  catch{el('mik').hidden=true;el('ufsoz').textContent='Mikrofon açılamadı. Mumlara dokunarak söndürebilirsin.'}};
 const kapa=()=>{micKapat();sur.hidden=true;ana.inert=false;document.documentElement.style.overflow='';cv.style.zIndex='';say.focus({preventScroll:true})};
 say.onclick=()=>{if(!acikMi()){say.classList.remove('salla');void say.offsetWidth;say.classList.add('salla');el('yazi').textContent='Biraz daha sabır';setTimeout(()=>{if(!acikMi())el('yazi').textContent='Kilitli'},2200);return}
- yak();sur.hidden=false;ana.inert=true;document.documentElement.style.overflow='hidden';cv.style.zIndex=25;el('mik').focus({preventScroll:true})};
+ yak();sur.hidden=false;ana.inert=true;document.documentElement.style.overflow='hidden';el('mik').focus({preventScroll:true})};
 el('kapat').onclick=kapa;el('tekrar').onclick=yak;addEventListener('keydown',e=>{if(e.key==='Escape'&&!sur.hidden)kapa()});
 }
 </script></body></html>
